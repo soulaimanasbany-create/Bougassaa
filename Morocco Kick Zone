@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇲🇦 Kick Streamers PRO</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b0b0b;
+  color:white;
+}
+
+header{
+  background:#111;
+  padding:20px;
+  text-align:center;
+  border-bottom:3px solid #00ff66;
+}
+
+h1{color:#00ff66;}
+
+input{
+  width:90%;
+  max-width:500px;
+  padding:12px;
+  margin:15px auto;
+  display:block;
+  border:none;
+  border-radius:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+  padding:20px;
+}
+
+.card{
+  background:#181818;
+  padding:15px;
+  border-radius:15px;
+  border:1px solid #222;
+  text-align:center;
+}
+
+.badge{
+  background:#00ff66;
+  color:black;
+  padding:3px 8px;
+  border-radius:6px;
+  font-size:12px;
+}
+
+.small{
+  color:#aaa;
+  font-size:13px;
+}
+
+a{
+  display:inline-block;
+  margin:5px;
+  padding:8px 12px;
+  background:#00ff66;
+  color:black;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇲🇦 Kick Streamers PRO</h1>
+<p>Moroccan Streamers Directory</p>
+</header>
+
+<input id="search" placeholder="🔍 ابحث عن ستريمر...">
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+const streamers = [
+
+{
+name:"Ilyas El Maliki",
+kick:"https://kick.com/ilyaselmaliki",
+instagram:"https://instagram.com/ilyas.elmaliki",
+youtube:"https://youtube.com/@ilyaselmaliki1",
+kickFollowers:"879.6K",
+igFollowers:"1.2M+",
+yt:"1.22M+"
+},
+
+{
+name:"DanasTV",
+kick:"https://kick.com/danastv",
+instagram:"https://instagram.com/danas.tv",
+youtube:"https://youtube.com/@DanasTV",
+kickFollowers:"265K+",
+igFollowers:"890K",
+yt:"600K+"
+},
+
+{
+name:"Gameriss 200hp",
+kick:"https://kick.com/gameriss",
+instagram:"https://instagram.com/gameriss200hp",
+youtube:"https://youtube.com/@gameriss200hp",
+kickFollowers:"80K+",
+igFollowers:"323K+",
+yt:"1M+"
+},
+
+{
+name:"SOKAR YT",
+kick:"https://kick.com/sokar_yt",
+instagram:"#",
+youtube:"https://youtube.com/@SOKARYT",
+kickFollowers:"67K+",
+igFollowers:"--",
+yt:"841K"
+},
+
+{
+name:"X5SYA",
+kick:"https://kick.com/x5sya",
+instagram:"https://instagram.com/x5sya.off",
+youtube:"https://youtube.com/@x5sya",
+kickFollowers:"121K+",
+igFollowers:"--",
+yt:"1M+"
+},
+
+{
+name:"AhmedSabirii",
+kick:"https://kick.com/ahmedsabiri",
+instagram:"https://instagram.com/ahmedsaabiri",
+youtube:"https://youtube.com/@AhmedSabiri",
+kickFollowers:"442K+",
+igFollowers:"1.5M",
+yt:"667K"
+},
+
+{
+name:"Hamritox",
+kick:"https://kick.com/hamritoxic",
+instagram:"https://instagram.com/hamritox",
+youtube:"https://youtube.com/@Hamritox",
+kickFollowers:"39K+",
+igFollowers:"226K",
+yt:"624K"
+},
+
+{
+name:"Chaos333gg",
+kick:"https://kick.com/chaos333gg",
+instagram:"https://instagram.com/chaos.3.3.3",
+youtube:"https://youtube.com/@Chaos333gg",
+kickFollowers:"79K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"AguerroX9",
+kick:"https://kick.com/aguerrox9",
+instagram:"#",
+youtube:"#",
+kickFollowers:"32K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"XOVERLORD",
+kick:"https://kick.com/xoverlord",
+instagram:"#",
+youtube:"#",
+kickFollowers:"7K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"DOWN_GAMER",
+kick:"https://kick.com/down_gamer",
+instagram:"#",
+youtube:"#",
+kickFollowers:"15K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"Lhowari_01",
+kick:"https://kick.com/lhowari_01",
+instagram:"#",
+youtube:"#",
+kickFollowers:"4K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"RaYaNDaRK",
+kick:"https://kick.com/rayandark",
+instagram:"#",
+youtube:"#",
+kickFollowers:"3K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"SAMURAII_95",
+kick:"https://kick.com/samuraii_95",
+instagram:"#",
+youtube:"#",
+kickFollowers:"10K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"JAMALBLEHAJ",
+kick:"https://kick.com/jamalbelhaj",
+instagram:"https://instagram.com/jamal.belhaj01",
+youtube:"#",
+kickFollowers:"8K+",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"BIGBOSSFF",
+kick:"https://kick.com/bigbossff",
+instagram:"https://instagram.com/bigboss_ofc/",
+youtube:"#",
+kickFollowers:"25.8K",
+igFollowers:"--",
+yt:"--"
+},
+
+{
+name:"Bougassa",
+kick:"https://kick.com/bougassaa",
+instagram:"https://instagram.com/bougassaa_",
+youtube:"#",
+kickFollowers:"440K+",
+igFollowers:"676K+",
+yt:"--"
+},
+
+{
+name:"Vodkafunky",
+kick:"https://kick.com/vodkafunky",
+instagram:"https://instagram.com/vfunky1",
+youtube:"https://youtube.com/@vodkafunky1",
+kickFollowers:"290K+",
+igFollowers:"760K+",
+yt:"500K+"
+}
+
+];
+
+const grid=document.getElementById("grid");
+
+function render(data){
+grid.innerHTML="";
+
+data.forEach(s=>{
+grid.innerHTML+=`
+<div class="card">
+<div class="badge">Streamer</div>
+<h3>${s.name}</h3>
+
+<p class="small">👥 Kick: ${s.kickFollowers}</p>
+<p class="small">📷 IG: ${s.igFollowers}</p>
+<p class="small">▶️ YT: ${s.yt}</p>
+
+<a href="${s.kick}" target="_blank">Kick</a>
+<a href="${s.instagram}" target="_blank">Instagram</a>
+<a href="${s.youtube}" target="_blank">YouTube</a>
+</div>
+`;
+});
+}
+
+render(streamers);
+
+// search
+document.getElementById("search").addEventListener("input",function(){
+const val=this.value.toLowerCase();
+render(streamers.filter(s=>s.name.toLowerCase().includes(val)));
+});
+
+</script>
+
+</body>
+</html>
